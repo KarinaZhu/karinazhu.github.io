@@ -1,261 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pilates Circle — UI/UX case study by Karina Zhu.">
-  <title>Pilates Circle — Karina Zhu</title>
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="KarinaZhu.js"></script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pilates Circle — coming soon."><title>Pilates Circle — D-Day</title><link rel="icon" href="logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400&family=DM+Serif+Display&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}header{max-width:1280px;margin:auto;padding:26px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}header a:hover{text-decoration:underline}main{width:min(1180px,calc(100% - 48px));margin:auto}.hero{text-align:center;padding:100px 0 90px}.eyebrow{font-size:11px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#555}.hero h1{font:400 clamp(64px,10vw,132px)/.98 'DM Serif Display',Georgia,serif;letter-spacing:-.055em;margin:24px 0 48px}.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:670px;margin:0 auto}.unit{min-width:0}.flip{position:relative;display:grid;place-items:center;background:linear-gradient(#f7f7f7 50%,#efefef 50%);border:1px solid #e5e5e5;border-radius:9px;box-shadow:0 5px 12px #0000000b;overflow:hidden;aspect-ratio:1.25;font-size:clamp(30px,7vw,76px);font-weight:600;line-height:1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}.flip:after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:#0002;pointer-events:none}.unit label{display:block;font-size:10px;letter-spacing:.16em;margin-top:15px;font-weight:600;text-transform:uppercase}.status{margin:28px 0 0;font-size:12px;color:#555}.cta{display:inline-flex;align-items:center;gap:32px;margin-top:28px;border:1px solid #111;padding:13px 20px;border-radius:99px;font-size:12px;font-weight:600;transition:.2s}.cta:hover{background:#111;color:white}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:90px}.visual{margin:0;background:#f5f5f5;aspect-ratio:1.13;display:grid;place-items:center;overflow:hidden;padding:35px}.visual img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}.next{border-top:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;padding:36px 0 55px}.next small{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px;color:#555}.next strong{font:400 clamp(25px,4vw,45px) 'DM Serif Display',Georgia,serif}.next span{font-size:30px}@media(max-width:600px){header{padding:22px 24px;font-size:10px}main{width:calc(100% - 32px)}.hero{padding:75px 0 60px}.countdown{gap:7px}.unit label{font-size:8px;letter-spacing:.07em}.gallery{gap:8px;padding-bottom:50px}.visual{padding:12px;aspect-ratio:.78}.hero h1{margin-bottom:36px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gallery{display:block}.cover{display:block;width:100%;height:auto;border-radius:18px}
 
-  <style>
-    :root{
-      --pc-blue:#7898aa;
-      --pc-blue-soft:#91aab8;
-      --pc-image-bg:transparent;
-    }
-    [data-theme="light"]{
-      --pc-blue:#688b9f;
-      --pc-blue-soft:#89a7b7;
-      --pc-image-bg:#ffffff;
-    }
-    .pc-page{padding:144px 0 96px}
-    .pc-shell{width:min(1180px,calc(100% - 64px));margin:0 auto}
-    .pc-back{display:inline-flex;gap:8px;margin-bottom:72px;color:var(--color-text-muted);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
-    .pc-kicker,.pc-section__index,.pc-label{color:var(--pc-blue-soft);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.4}
-    .pc-title,.pc-section__title,.pc-next__title{color:var(--pc-blue)}
-    .pc-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.5fr);gap:80px;align-items:end;padding-bottom:56px;border-bottom:1px solid var(--color-border)}
-    .pc-title{margin-top:18px;font-family:var(--font-serif);font-size:clamp(58px,8.8vw,112px);font-weight:400;line-height:.94;letter-spacing:-.035em}
-    .pc-thesis{margin-top:28px;max-width:780px;color:var(--color-text-primary);font-size:clamp(24px,3.2vw,44px);font-weight:500;line-height:1.12;letter-spacing:-.025em}
-    .pc-meta{display:grid;gap:18px}
-    .pc-meta__row{padding-top:12px;border-top:1px solid var(--color-border)}
-    .pc-meta__label{display:block;margin-bottom:4px;color:var(--color-text-muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-    .pc-meta__value{color:var(--color-accent);font-size:13px;line-height:1.5}
-    .pc-hero-media{margin-top:56px;overflow:hidden;border-radius:18px;background:var(--pc-image-bg)}
-    .pc-hero-media img{display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:18px}
-    .pc-section{padding:104px 0;border-top:1px solid var(--color-border)}
-    .pc-section:first-of-type{border-top:0}
-    .pc-section__head{display:grid;grid-template-columns:180px minmax(0,1fr);gap:72px;align-items:start}
-    .pc-section__title{max-width:900px;font-family:var(--font-serif);font-size:clamp(32px,4.5vw,58px);font-weight:400;line-height:1.08;letter-spacing:-.022em}
-    .pc-copy-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;margin-top:48px}
-    .pc-copy-grid p,.pc-body{color:var(--color-text-secondary);font-size:15px;line-height:1.75}
-    .pc-insights{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--color-border);border:1px solid var(--color-border)}
-    .pc-insight{padding:28px;background:var(--color-bg)}
-    .pc-insight h3{margin-top:24px;color:var(--color-accent);font-size:18px;font-weight:500;line-height:1.25}
-    .pc-insight p{margin-top:10px;color:var(--color-text-secondary);font-size:13px;line-height:1.65}
-    .pc-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:56px;background:var(--color-border);border:1px solid var(--color-border)}
-    .pc-flow__item{padding:26px;background:var(--color-bg)}
-    .pc-flow__item strong{display:block;color:var(--pc-blue);font-family:var(--font-serif);font-size:24px;font-weight:400}
-    .pc-flow__item p{margin-top:12px;color:var(--color-text-secondary);font-size:12px;line-height:1.55}
-    .pc-image-frame{position:relative;margin-top:56px;background:var(--pc-image-bg)}
-    .pc-image-frame img{display:block;width:100%;height:auto;border:1px solid var(--color-border);border-radius:0}
-    .pc-image-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
-    .pc-image-grid .pc-image-frame{margin-top:0}
-    .pc-image-fallback{display:none;place-items:center;min-height:280px;padding:32px;border:1px dashed rgba(120,152,170,.45);background:var(--color-surface);color:var(--color-text-muted);text-align:center;font-size:12px;line-height:1.7}
-    .pc-image-fallback strong{display:block;margin-bottom:8px;color:var(--pc-blue);font-size:14px;font-weight:600}
-    .pc-caption{margin-top:10px;color:var(--color-text-muted);font-size:8.5px;line-height:1.45}
-    .pc-highlight{margin-top:56px;padding:44px;border:1px solid var(--color-border);background:var(--color-surface)}
-    .pc-highlight__eyebrow{color:var(--pc-blue-soft);font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
-    .pc-highlight__title{margin-top:18px;color:var(--color-accent);font-family:var(--font-serif);font-size:clamp(28px,4vw,48px);font-weight:400;line-height:1.1}
-    .pc-highlight__meta{margin-top:20px;color:var(--color-text-secondary);font-size:14px;line-height:1.65}
-    .pc-features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--color-border);border:1px solid var(--color-border)}
-    .pc-feature{padding:28px;background:var(--color-bg)}
-    .pc-feature h3{color:var(--pc-blue);font-size:18px;font-weight:500}
-    .pc-feature p{margin-top:10px;color:var(--color-text-secondary);font-size:13px;line-height:1.65}
-    .pc-next{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:56px 0 8px;border-top:1px solid var(--color-border)}
-    .pc-next__eyebrow{margin-bottom:8px;color:var(--color-text-muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
-    .pc-next__title{font-family:var(--font-serif);font-size:clamp(32px,4.5vw,54px);font-weight:400;line-height:1.08}
-    .pc-next__arrow{color:var(--pc-blue);font-size:30px}
-    @media(max-width:800px){
-      .pc-page{padding-top:116px}.pc-shell{width:min(100% - 36px,1180px)}
-      .pc-hero,.pc-section__head,.pc-copy-grid{grid-template-columns:1fr;gap:28px}
-      .pc-insights,.pc-flow,.pc-features,.pc-image-grid{grid-template-columns:1fr}
-      .pc-section{padding:72px 0}
-      .pc-highlight{padding:30px}
-    }
-  </style>
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.055em}.eyebrow{font:400 italic clamp(18px,2.5vw,27px)/1.4 Georgia,serif;letter-spacing:0;text-transform:none;color:#222}.glass,.cta,header a,.next>span{border:1px solid #ffffffd9;background:linear-gradient(145deg,#ffffffed,#e5ebeea8);box-shadow:inset 0 1px 4px #fff,0 5px 18px #172e4010;backdrop-filter:blur(16px);border-radius:999px;transition:background .2s,transform .2s,box-shadow .2s;color:#111}.cta:hover,header a:hover,.glass:hover,.next:hover>span{background:#dbe4e9;color:#111;transform:translateY(-2px);text-decoration:none;box-shadow:0 8px 20px #172e401a}header a{padding:12px 17px;font-size:11px;letter-spacing:.08em}.cta{font-size:14px;font-weight:500;gap:16px;margin-top:22px}.cta span,.next>span{font-size:18px}.next>span{padding:12px 17px}.waitlist{max-width:590px;margin:32px auto 0}.formline{display:flex;gap:8px;padding:6px;border:1px solid #e3e8eb;border-radius:999px;background:linear-gradient(145deg,#fff,#f2f4f5);box-shadow:inset 0 1px 6px #fff,0 8px 26px #172e400b}.formline input{min-width:0;flex:1;border:0;background:transparent;padding:14px 18px;font:inherit;font-size:14px;color:#111}.formline button{font:500 14px 'DM Sans',sans-serif;padding:13px 20px;cursor:pointer;white-space:nowrap;background:linear-gradient(145deg,#f5f8f9,#d2dde2)}.formline button:disabled{opacity:.6;cursor:wait}.consent{display:flex;align-items:flex-start;justify-content:center;gap:8px;font-size:12px;line-height:1.5;color:#555;margin:15px auto 0;text-align:left;max-width:460px}.consent input{accent-color:#526b79;margin-top:3px}.feedback{min-height:1.5em;font-size:13px;margin:12px 0 0;color:#333}.feedback[data-error=true]{color:#a12727}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #688b9f;outline-offset:3px}.flip{font-weight:400;background:linear-gradient(145deg,#fff,#f0f2f3);border-color:#edf0f1;box-shadow:inset 0 1px 4px #fff,0 8px 22px #172e4009}.flip:after{opacity:.25}@media(max-width:480px){.formline{flex-direction:column;border-radius:24px;padding:8px}.formline button{width:100%}.hero h1{font-size:clamp(48px,12vw,64px)}header{gap:8px;padding:18px 16px}header a{font-size:10px;padding:10px 12px}}
+</style></head><body><header><a href="uiux.html">← Back to UI/UX</a><a href="https://pilatescircle.com/">Pilates Circle →</a></header><main><section class="hero"><p class="eyebrow" id="launch-label">The right Pilates, for you.</p><h1>Pilates Circle</h1><div class="countdown" role="timer" aria-label="Launch countdown"><div class="unit"><div class="flip" id="days">00</div><label>Days</label></div><div class="unit"><div class="flip" id="hours">00</div><label>Hours</label></div><div class="unit"><div class="flip" id="minutes">00</div><label>Minutes</label></div><div class="unit"><div class="flip" id="seconds">00</div><label>Seconds</label></div></div><p class="status" id="launch-status"></p><form class="waitlist" id="waitlist-form"><div class="formline"><input type="email" name="email" aria-label="Email address" placeholder="Enter your email" autocomplete="email" maxlength="254" required><button class="glass" type="submit">Join the waitlist →</button></div><label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive Pilates Circle launch updates by email.</span></label><p class="feedback" id="waitlist-feedback" role="status" aria-live="polite"></p></form><a class="cta" href="https://pilatescircle.com/">Visit Pilates Circle <span>→</span></a></section><section class="gallery" aria-label="Product cover"><img class="cover" src="Pilates Circle.jpg" alt="Pilates Circle product cover"></section><a class="next" href="elemntstore.html"><div><small>Next project</small><strong>ELEMNT.STORE</strong></div><span>→</span></a></main><script>
+// Replace this provisional date with the confirmed launch timestamp, including its timezone offset.
+const LAUNCH_AT = '2027-01-01T00:00:00+11:00';
+const target = Date.parse(LAUNCH_AT);
+const pad = n => String(n).padStart(2,'0');
+function update(){const remaining=Math.max(0,Math.ceil((target-Date.now())/1000));const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining/3600)%24,minutes:Math.floor(remaining/60)%60,seconds:remaining%60};for(const [id,value] of Object.entries(values))document.getElementById(id).textContent=pad(value);document.getElementById('launch-status').textContent=remaining?new Intl.DateTimeFormat('en-AU',{dateStyle:'long',timeStyle:'short',timeZone:'Australia/Sydney'}).format(target)+' · Sydney time':'D-Day has arrived.';}
+update();setInterval(update,250);
 
-</head>
-<body>
-  <a href="index.html" class="site-logo" aria-label="Karina Zhu home">    <svg width="137" height="81" viewBox="0 0 137 81" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">      <path d="M63.5 35.8931H68V39.3931H71V35.3931H76.5V31.8931H81V28.8931H83.5V27.3931H85.5V23.3931H89.5V20.8931H92V18.3931H94V16.8931H96V14.8931H98V12.3931H102.5V10.3931H104.5V8.8931H108.5V6.3931H112V4.3931H119V2.3931H131.5V4.3931H121.5V6.3931H116.5V8.8931H113V10.8931H110.5V13.3931V14.8931H106.5V16.8931H102.5V19.3931H100.5V20.8931H98V23.8931H96V25.8931H94V27.8931H92V29.8931H90V32.3931H88V34.3931H83.5V36.3931H82V37.8931H77.5V40.3931H73.5V42.3931H71V45.3931H60V35.8931H63.5Z" fill="black"/>      <path d="M131.5 4.3931V8.8931H127.5V10.8931H125V14.8931H127V17.3931H129.5V14.8931H134V10.8931H136V6.3931H133.5V4.3931H131.5Z" fill="black"/>      <path d="M131.5 4.3931V2.3931H119V4.3931H112V6.3931H108.5V8.8931H104.5V10.3931H102.5V12.3931H98V14.8931H96V16.8931H94V18.3931H92V20.8931H89.5V23.3931H85.5V27.3931H83.5V28.8931H81V31.8931H76.5V35.3931H71V39.3931H68V35.8931H63.5H60V45.3931H71V42.3931H73.5V40.3931H77.5V37.8931H82V36.3931H83.5V34.3931H88V32.3931H90V29.8931H92V27.8931H94V25.8931H96V23.8931H98V20.8931H100.5V19.3931H102.5V16.8931H106.5V14.8931H110.5V13.3931V10.8931H113V8.8931H116.5V6.3931H121.5V4.3931H131.5ZM131.5 4.3931V8.8931H127.5V10.8931H125V14.8931H127V17.3931H129.5V14.8931H134V10.8931H136V6.3931H133.5V4.3931H131.5Z" stroke="black"/>      <path d="M72.5 46.3931H76V49.8931H80V53.8931H91.5V57.3931H87.5V61.3931H84V64.8931H87.5V72.8931H76V65.3931V61.3931H72.5V57.3931V46.3931Z" fill="black"/>      <path d="M87.5 72.8931V76.8931H91.5V72.8931H87.5Z" fill="black"/>      <path d="M72.5 61.3931V57.3931H57V61.3931H61V65.3931H65V72.8931H72.5V65.3931V61.3931Z" fill="black"/>      <path d="M72.5 65.3931V72.8931V80.3931H76V72.8931V65.3931H72.5Z" fill="black"/>      <path d="M87.5 72.8931V64.8931H84V61.3931H87.5V57.3931H91.5V53.8931H80V49.8931H76V46.3931H72.5V57.3931M87.5 72.8931H76M87.5 72.8931V76.8931H91.5V72.8931H87.5ZM76 72.8931V65.3931M76 72.8931V80.3931M72.5 61.3931H76V65.3931M72.5 61.3931V57.3931M72.5 61.3931V65.3931M72.5 57.3931H57V61.3931H61V65.3931H65V72.8931H72.5M72.5 72.8931V65.3931M72.5 72.8931V80.3931M72.5 65.3931H76M72.5 65.3931V80.3931M76 65.3931V80.3931M76 80.3931H72.5" stroke="black"/>      <path d="M65 72.8931V76.8931H57V72.8931H65Z" fill="black" stroke="black"/>      <path d="M61.5 45.3931V48.8931H65.5V50.8931H67.5V52.3931H71.5H73V47.3931L61.5 45.3931Z" fill="black"/>      <path d="M88 61.3931H92V65.8931H97V70.3931H100V73.8931H102.5V77.3931H105V71.8931H111V64.3931H114.5V55.8931H117.5V52.3931H120V47.3931H123V43.8931H125V48.8931H122V54.3931H120V57.8931H117.5V65.8931H114.5V70.3931H113V73.8931H109.5V75.3931H107V77.3931V78.8931H105H96.5V71.8931H93V67.3931H90.5H83.5V63.3931V59.3931L88 61.3931Z" fill="black"/>      <path d="M61.5 45.3931V48.8931H65.5V50.8931H67.5V52.3931H71.5H73V47.3931L61.5 45.3931Z" stroke="black"/>      <path d="M88 61.3931H92V65.8931H97V70.3931H100V73.8931H102.5V77.3931H105V71.8931H111V64.3931H114.5V55.8931H117.5V52.3931H120V47.3931H123V43.8931H125V48.8931H122V54.3931H120V57.8931H117.5V65.8931H114.5V70.3931H113V73.8931H109.5V75.3931H107V77.3931V78.8931H105H96.5V71.8931H93V67.3931H90.5H83.5V63.3931V59.3931L88 61.3931Z" stroke="black"/>      <path d="M68 44.3931V42.8931L59.5 41.8931C61.5 47.0931 69 49.0598 72.5 49.3931V45.8931H71.5V44.3931H68Z" fill="black" stroke="black"/>      <path d="M76.5 10.3931C71.6667 17.0598 62.4 31.4931 64 35.8931C65.6 40.2931 62.6667 42.0598 61 42.3931V45.8931H56.5V49.8931H53V57.3931H49.5V61.3931H46.5C40.3333 65.7264 28 74.2931 28 73.8931V72.8931H26V76.8931H8.5V72.8931H4.5V61.3931H0.5V49.8931H2C3.5 45.5598 10.4 36.9931 12 35.3931H15.5V27.3931H19.5V23.3931H23.5V19.8931H31V23.3931H27V27.3931H23.5V31.3931H19.5V38.8931H17C14.5 41.0598 6 46.5931 6 53.3931H8.5V68.8931H12V72.8931H18.5V68.8931H26.5V66.3931C30.3333 62.8931 38.1 55.5931 38.5 54.3931H42V45.8931H46V42.3931H49.5V34.8931H53C60.3333 24.2264 74.9 2.6931 76.5 1.8931L78 3.3931L80 4.8931V10.3931H78.5H76.5Z" fill="black"/>      <path d="M28 73.8931C28 74.2931 40.3333 65.7264 46.5 61.3931H49.5V57.3931H53V49.8931H56.5V45.8931H61V42.3931C62.6667 42.0598 65.6 40.2931 64 35.8931C62.4 31.4931 71.6667 17.0598 76.5 10.3931H78.5H80V4.8931L78 3.3931L76.5 1.8931C74.9 2.6931 60.3333 24.2264 53 34.8931H49.5V42.3931H46V45.8931H42V54.3931H38.5C38.1 55.5931 30.3333 62.8931 26.5 66.3931V68.8931H18.5V72.8931H12V68.8931H8.5V53.3931H6C6 46.5931 14.5 41.0598 17 38.8931H19.5V31.3931H23.5V27.3931H27V23.3931H31V19.8931H23.5V23.3931H19.5V27.3931H15.5V35.3931H12C10.4 36.9931 3.5 45.5598 2 49.8931H0.5V61.3931H4.5V72.8931H8.5V76.8931H26V72.8931H28M28 73.8931C28 73.4931 28 73.0598 28 72.8931M28 73.8931V72.8931" stroke="black"/>      <path d="M31.5 15.8931V19.8931H35.5V15.8931H31.5Z" fill="black" stroke="black"/>      <path d="M36.5 11.3931V15.3931H40.5C50.8333 10.7264 54.7 2.79311 71.5 8.39311L76.5 10.8931H80.5V3.3931H77.5V0.893097H76C67.5 -0.273567 48.9 0.593115 40.5 11.3931H36.5Z" fill="black" stroke="black"/>    </svg>  </a>
-
-  <nav class="nav" aria-label="Main navigation">
-    <a href="uiux.html" class="nav__link">UI/UX</a>
-    <a href="marketing.html" class="nav__link">Marketing</a>
-  </nav>
-
-  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false">
-    <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.2"></circle>
-      <path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"></path>
-    </svg>
-    <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2Z"></path>
-    </svg>
-  </button>
-
-  
-  
-  
-  <main class="pc-page">
-    <div class="pc-shell">
-      <a class="pc-back" href="uiux.html">← Back to UI/UX</a>
-
-      <section class="pc-hero reveal">
-        <div>
-          <p class="pc-kicker">Project 01 · UI/UX Design · Product Concept</p>
-          <h1 class="pc-title">Pilates Circle</h1>
-          <p class="pc-thesis">A mobile-first Pilates discovery experience designed to make finding, comparing and booking classes feel clearer and more personal.</p>
-        </div>
-        <div class="pc-meta">
-          <div class="pc-meta__row"><span class="pc-meta__label">Role</span><span class="pc-meta__value">Founder · Product Designer</span></div>
-          <div class="pc-meta__row"><span class="pc-meta__label">Focus</span><span class="pc-meta__value">User research · UX strategy · UI design · prototyping</span></div>
-          <div class="pc-meta__row"><span class="pc-meta__label">Status</span><span class="pc-meta__value">Ongoing product development</span></div>
-        </div>
-      </section>
-
-      <div class="pc-hero-media reveal">
-        <img src="Pilates Circle.jpg" alt="Pilates Circle interface overview" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-        <div class="pc-image-fallback"><div><strong>Hero image</strong>Pilates Circle.jpg</div></div>
-      </div>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">01 — The Challenge</p>
-          <h2 class="pc-section__title">Pilates discovery is visually fragmented, and the experience often becomes harder than the class itself.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>The project began by looking at the experience around choosing a class: browsing different studios, comparing options and moving between discovery and booking.</p>
-          <p>The design goal was to create a calmer, more coherent experience that reduces unnecessary decision friction while keeping users in control.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">02 — User Research</p>
-          <h2 class="pc-section__title">Research informed the interface, but selected findings remain private.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>I spoke with Pilates users at different experience levels, alongside an instructor, to understand how people currently discover classes and what affects confidence during the decision process.</p>
-          <p>Those conversations shaped the product structure, information hierarchy and interaction flow. Detailed research findings and product logic have been intentionally omitted from this public case study.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">03 — Design Direction</p>
-          <h2 class="pc-section__title">Reduce complexity before adding more choice.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>The experience uses a lightweight onboarding flow to create a more relevant starting point, rather than asking users to navigate a dense interface from the beginning.</p>
-          <p>From there, users can explore nearby options, move between views and continue into class details and booking without losing context.</p>
-        </div>
-        <div class="pc-image-frame">
-          <img src="pc-03-questionnaire.jpg" alt="Pilates Circle onboarding flow" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="pc-image-fallback"><div><strong>Add onboarding flow</strong>pc-03-questionnaire.jpg</div></div>
-          <p class="pc-caption">Selected onboarding screens. Detailed recommendation logic intentionally omitted.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">04 — Discovery Experience</p>
-          <h2 class="pc-section__title">A flexible browse experience across map, list and studio detail.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>The discovery experience was designed around clarity and continuity. Users can switch between spatial and list-based views, refine what they see and move into a studio profile without restarting the journey.</p>
-          <p>Studio pages use strong imagery, concise information and clear calls to action to help users understand the experience quickly.</p>
-        </div>
-        <div class="pc-image-grid">
-          <div class="pc-image-frame">
-            <img src="pc-05-map-list.jpg" alt="Pilates Circle map and list discovery" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-            <div class="pc-image-fallback"><div><strong>Add discovery visual</strong>pc-05-map-list.jpg</div></div>
-            <p class="pc-caption">Map and list exploration.</p>
-          </div>
-          <div class="pc-image-frame">
-            <img src="pc-05-studio-profile.jpg" alt="Pilates Circle studio detail" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-            <div class="pc-image-fallback"><div><strong>Add studio detail</strong>pc-05-studio-profile.jpg</div></div>
-            <p class="pc-caption">Studio and class detail.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">05 — Booking Flow</p>
-          <h2 class="pc-section__title">Keep the journey consistent from discovery to confirmation.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>The booking flow was designed to preserve context while users review a class, create an account, complete payment and receive confirmation.</p>
-          <p>The focus was not on adding more steps, but on making each transition feel predictable and visually connected to the experience that came before it.</p>
-        </div>
-        <div class="pc-image-frame">
-          <img src="pc-06-booking-account.jpg" alt="Pilates Circle booking and account flow" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
-          <div class="pc-image-fallback"><div><strong>Add booking flow</strong>pc-06-booking-account.jpg</div></div>
-          <p class="pc-caption">Booking review, account creation, payment and confirmation.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">06 — Product Direction</p>
-          <h2 class="pc-section__title">The public case study shows the interface — not the full product strategy.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>Pilates Circle is an active product concept with additional research, recommendation logic and future product layers that are not published here.</p>
-          <p>This portfolio focuses only on selected UI/UX decisions: onboarding, discovery, studio detail, booking and account flows.</p>
-        </div>
-
-        <div class="pc-highlight">
-          <p class="pc-highlight__eyebrow">Confidentiality note</p>
-          <h3 class="pc-highlight__title">Selected product logic, research findings and future features have been intentionally omitted.</h3>
-          <p class="pc-highlight__meta">The project is still evolving, and this public case study is designed to show my product design process without revealing proprietary strategy.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">07 — Reflection</p>
-          <h2 class="pc-section__title">The strongest experience came from simplifying what users see — not exposing everything the product knows.</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>Pilates Circle helped me think more carefully about progressive disclosure, information hierarchy and how to design a recommendation-led experience without making the interface feel complicated.</p>
-          <p>The project continues to evolve alongside ongoing user research and product development.</p>
-        </div>
-      </section>
-
-      <section class="pc-section reveal">
-        <div class="pc-section__head">
-          <p class="pc-section__index">08 — Learn More</p>
-          <h2 class="pc-section__title">Want to know more about Pilates Circle?</h2>
-        </div>
-        <div class="pc-copy-grid">
-          <p>This case study intentionally shows only a selected part of the product.</p>
-          <p>For the latest public version, product updates and more information, visit the Pilates Circle website.</p>
-        </div>
-
-        <!-- TODO: replace # with the live Pilates Circle website URL -->
-        <a href="#" class="pc-highlight" style="display:block;text-decoration:none;">
-          <p class="pc-highlight__eyebrow">Visit the website</p>
-          <h3 class="pc-highlight__title">Pilates Circle →</h3>
-          <p class="pc-highlight__meta">Explore the live public-facing product and latest updates.</p>
-        </a>
-      </section>
-
-      <a class="pc-next reveal" href="elemntstore.html">
-        <div>
-          <p class="pc-next__eyebrow">Next project</p>
-          <h2 class="pc-next__title">ELEMNT.STORE</h2>
-        </div>
-        <span class="pc-next__arrow">→</span>
-      </a>
-    </div>
-  </main>
-
-
-</body>
-</html>
+const WAITLIST_ENDPOINT = 'https://mnwckoesgrrgxddbgpam.supabase.co/functions/v1/join-waitlist';
+const form = document.getElementById('waitlist-form');
+const feedback = document.getElementById('waitlist-feedback');
+const button = form.querySelector('button');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (button.disabled || !form.reportValidity()) return;
+  button.disabled = true;
+  button.textContent = 'Joining…';
+  feedback.dataset.error = 'false';
+  feedback.textContent = '';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(WAITLIST_ENDPOINT, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email: form.elements.email.value.trim().toLowerCase(), consent: form.elements.consent.checked}),
+      signal: controller.signal
+    });
+    const data = await response.json();
+    if (!response.ok || data.success !== true) throw new Error('Submission failed');
+    feedback.textContent = "You're on the list. See you in 2027!";
+    form.reset();
+  } catch {
+    feedback.dataset.error = 'true';
+    feedback.textContent = 'Unable to confirm your signup. Please try again.';
+  } finally {
+    clearTimeout(timeout);
+    button.disabled = false;
+    button.textContent = 'Join the waitlist →';
+  }
+});
+</script></body></html>

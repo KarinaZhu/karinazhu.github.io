@@ -399,8 +399,8 @@ a {
 .hero-tile--3 { top: 20%;  left: 66%; width: 118px; height: 118px; rotate: -4deg;  animation-delay: 1.1s;  animation-duration: 7.2s; }
 .hero-tile--4 { top: 46%;  left: 80%; width: 100px; height: 100px; rotate: 7deg;   animation-delay: .3s;   animation-duration: 6.8s; }
 .hero-tile--5 { top: 62%;  left: 60%; width: 96px;  height: 96px;  rotate: -6deg;  animation-delay: .9s;   animation-duration: 7.6s; }
-.hero-tile--6 { top: 66%;  left: 20%; width: 112px; height: 112px; rotate: 4deg;   animation-delay: .2s;   animation-duration: 7s;   }
-.hero-tile--7 { top: 40%;  left: 6%;  width: 90px;  height: 90px;  rotate: -9deg;  animation-delay: 1.4s;  animation-duration: 6.4s; }
+
+
 
 @keyframes hero-float {
   0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
@@ -1228,9 +1228,9 @@ a {
   .hero-tile--2 { top: 10%;  left: 62%; width: 92px !important; height: 92px !important; }
   .hero-tile--3 { top: 74%; left: 66%; }
   .hero-tile--4 { top: 78%; left: 10%; }
-  .hero-tile--5 { display: none; }
-  .hero-tile--6 { display: none; }
-  .hero-tile--7 { top: 24%; left: 74%; }
+  .hero-tile--5 { top: 24%; left: 74%; }
+
+
   .hero-photo {
     width: min(240px, 66vw);
   }
@@ -2590,3 +2590,7 @@ Modal image hover glass
 .case-study-media img.is-loaded {
   opacity: 1;
 }
+
+/* Academic navigation: avoid overlap on small screens */
+@media (max-width: 520px) { .nav, .nav.scrolled { gap: 9px; padding: 9px 8px; } .nav__link { font-size: 10px; letter-spacing: .06em; } .site-logo { left: 14px; width: 35px; } .theme-toggle { right: 14px; width: 32px; height: 32px; } }
+@media (max-width: 350px) { .nav, .nav.scrolled { top: 62px; } }

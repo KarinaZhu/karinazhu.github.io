@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       discipline: "Product Design · Founder Project",
       desc: "A mobile-first Pilates discovery experience designed to make finding, comparing and booking classes feel clearer and more personal.",
       image: "Pilates Circle.jpg",
-      live: "pilates-circle.html"
+      live: "https://pilatescircle.app/"
     },
     {
       index: "02",
